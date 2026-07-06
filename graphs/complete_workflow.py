@@ -13,6 +13,7 @@ from agents.sql_generator import sql_generator_node
 from agents.query_validator import query_validator_node
 from agents.query_executor import query_executor_node
 from agents.human_approval import human_approval_node
+from langgraph.checkpoint.memory import MemorySaver
 
 def create_complete_workflow():
     """Create complete LangGraph workflow"""
@@ -52,6 +53,7 @@ def create_complete_workflow():
     workflow.add_edge("execute_query", END)
     
     # Compile WITHOUT interrupt for now
-    app = workflow.compile()
+    memory = MemorySaver()
+    app = workflow.compile(checkpointer=memory)
     
     return app
